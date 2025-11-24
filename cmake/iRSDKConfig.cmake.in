@@ -1,0 +1,22 @@
+@PACKAGE_INIT@
+
+# iRSDK CMake configuration file
+
+include(CMakeFindDependencyMacro)
+
+# Include the targets file
+if(NOT TARGET iRSDK::irsdk_client)
+    include("${CMAKE_CURRENT_LIST_DIR}/iRSDKTargets.cmake")
+endif()
+
+# Set variables for consumers
+set(iRSDK_FOUND TRUE)
+set(iRSDK_VERSION @PROJECT_VERSION@)
+
+# Provide legacy variables
+set(IRSDK_LIBRARIES iRSDK::irsdk_client iRSDK::irsdk_utils)
+set(IRSDK_INCLUDE_DIRS "@PACKAGE_CMAKE_INSTALL_INCLUDEDIR@/irsdk")
+
+check_required_components(iRSDK)
+
+message(STATUS "Found iRSDK version ${iRSDK_VERSION}")
